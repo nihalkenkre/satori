@@ -1,0 +1,18 @@
+[submodule "cgltf"]
+	path = cgltf
+	url = git@github.com:jkuhlmann/cgltf.git
+[submodule "stb"]
+	path = stb
+	url = git@github.com:nothings/stb.git
+[submodule "SDL"]
+	path = SDL
+	url = git@github.com:libsdl-org/SDL.git
+[submodule "glm"]
+	path = glm
+	url = git@github.com:g-truc/glm.git
+[submodule "imgui"]
+	path = imgui
+	url = git@github.com:ocornut/imgui.git
+[submodule "imguifiledialog"]
+	path = imguifiledialog
+	url = git@github.com:aiekick/imguifiledialog.git

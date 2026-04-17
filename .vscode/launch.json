@@ -1,0 +1,13 @@
+{
+   "configurations": [
+      {
+         "name": "(Windows) Launch",
+         "type": "cppvsdbg",
+         "request": "launch",
+         "program": "${workspaceFolder}/build/Debug/satori.exe",
+         "stopAtEntry": false,
+         "cwd": "${fileDirname}",
+         "console": "integratedTerminal",
+      },
+   ]
+}
