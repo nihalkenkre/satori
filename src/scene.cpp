@@ -74,7 +74,8 @@ SceneScene::SceneScene(const char* path)
 }
 
 SceneScene::~SceneScene()
-{}
+{
+}
 
 void SceneScene::PopulatePunctualLights(const cgltf_data* gltf)
 {
@@ -169,7 +170,7 @@ void SceneScene::PopulateCameras(const cgltf_data* gltf)
 			else if (camera->type == cgltf_camera_type_orthographic)
 			{
 				cgltf_camera_orthographic ortho_data = camera->data.orthographic;
-				aspect_ratio = ortho_data.xmag / ortho_data.ymag; 
+				aspect_ratio = ortho_data.xmag / ortho_data.ymag;
 				proj_matrix = glm::ortho(
 					-ortho_data.xmag / 2.f, ortho_data.xmag / 2.f,
 					-ortho_data.ymag / 2.f, ortho_data.ymag / 2.f,
@@ -185,7 +186,7 @@ void SceneScene::PopulateCameras(const cgltf_data* gltf)
 
 			mCameras.push_back(SceneCamera{
 				.mViewProj = view_proj,
-				.mViewInverse= glm::transpose(view_inverse),// transpose for multiplication in optix
+				.mViewInverse = glm::transpose(view_inverse),// transpose for multiplication in optix
 				.mProjInverse = glm::transpose(proj_inverse),// transpose for multiplication in optix
 				});
 
@@ -206,7 +207,7 @@ void SceneScene::PopulateCameras(const cgltf_data* gltf)
 
 		mCameras.push_back(SceneCamera{
 			.mViewProj = view_proj,
-			.mViewInverse= glm::transpose(view_inverse),// transpose for multiplication in optix
+			.mViewInverse = glm::transpose(view_inverse),// transpose for multiplication in optix
 			.mProjInverse = glm::transpose(proj_inverse),// transpose for multiplication in optix
 			});
 

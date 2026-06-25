@@ -55,7 +55,16 @@ void App::ProcessEvent(SDL_Event* event)
 		{
 			size_t image_width = mGUI->GetRenderWidth(scene->mCameraAspectRatios.at(mGUI->GetSelectedCameraIndex()));
 			RecreateFinalRenderTarget(image_width);
-			std::thread(&optix_raytrace, scene.get(), image_width, mGUI->GetRenderHeight(), mGUI->GetSelectedCameraIndex(), mGUI->GetMaxSamples(), mGUI->GetMaxBounces(), mGUI->GetBackgroundColor(), std::ref(mShouldStopRendering), mFinalRenderTargetPixels.get()).detach();
+
+			size_t render_mode = mGUI->GetGetSelectedRenderMode();
+			if (render_mode == 0)
+			{
+				std::thread(&optix_raytrace_spectral, scene.get(), image_width, mGUI->GetRenderHeight(), mGUI->GetSelectedCameraIndex(), mGUI->GetMaxSamples(), mGUI->GetMaxBounces(), mGUI->GetBackgroundColor(), std::ref(mShouldStopRendering), mFinalRenderTargetPixels.get()).detach();
+			}
+			else if (render_mode == 1)
+			{
+				std::thread(&optix_raytrace_rgb, scene.get(), image_width, mGUI->GetRenderHeight(), mGUI->GetSelectedCameraIndex(), mGUI->GetMaxSamples(), mGUI->GetMaxBounces(), mGUI->GetBackgroundColor(), std::ref(mShouldStopRendering), mFinalRenderTargetPixels.get()).detach();
+			}
 			SDL_CHECK(SDL_PushEvent(&events.RenderStarted));
 		}
 	}

@@ -1,20 +1,19 @@
-#include <optix.h>
 #include <sutil/vec_math.h>
 #include "render.h"
 
 extern "C"
 {
-	__constant__ Params params;
+	__constant__ RGBParams params;
 }
 
-__device__ uint32_t TausStep(uint32_t &z, int S1, int S2, int S3, uint32_t M)
+__device__ uint32_t taus_step(uint32_t &z, int S1, int S2, int S3, uint32_t M)
 {
 	uint32_t b = (((z << S1) ^ z) >> S2);
 	z = (((z & M) << S3) ^ b);
 	return z;
 }
 
-__device__ uint32_t LCGStep(uint32_t &z, uint32_t A, uint32_t C)
+__device__ uint32_t lcg_step(uint32_t &z, uint32_t A, uint32_t C)
 {
 	z = (A * z + C);
 	return z;
@@ -23,10 +22,10 @@ __device__ uint32_t LCGStep(uint32_t &z, uint32_t A, uint32_t C)
 __device__ float HybridTaus(uint32_t rand_index, uint4 *random_states)
 {
 	uint4 z = random_states[rand_index];
-	float rand = 2.3283064365387e-10f * (TausStep(z.x, 13, 19, 12, 4294967294) ^
-										 TausStep(z.y, 2, 25, 4, 4294967288) ^
-										 TausStep(z.z, 3, 11, 17, 4294967280) ^
-										 LCGStep(z.w, 1664525, 1013904223));
+	float rand = 2.3283064365387e-10f * (taus_step(z.x, 13, 19, 12, 4294967294) ^
+										 taus_step(z.y, 2, 25, 4, 4294967288) ^
+										 taus_step(z.z, 3, 11, 17, 4294967280) ^
+										 lcg_step(z.w, 1664525, 1013904223));
 
 	random_states[rand_index] = z;
 	return rand;
@@ -35,10 +34,10 @@ __device__ float HybridTaus(uint32_t rand_index, uint4 *random_states)
 __device__ uint32_t HybridTausUINT(uint32_t rand_index, uint4 *random_states)
 {
 	uint4 z = random_states[rand_index];
-	uint32_t rand = (TausStep(z.x, 13, 19, 12, 4294967294) ^
-					 TausStep(z.y, 2, 25, 4, 4294967288) ^
-					 TausStep(z.z, 3, 11, 17, 4294967280) ^
-					 LCGStep(z.w, 1664525, 1013904223));
+	uint32_t rand = (taus_step(z.x, 13, 19, 12, 4294967294) ^
+					 taus_step(z.y, 2, 25, 4, 4294967288) ^
+					 taus_step(z.z, 3, 11, 17, 4294967280) ^
+					 lcg_step(z.w, 1664525, 1013904223));
 
 	random_states[rand_index] = z;
 	return rand;
@@ -637,7 +636,7 @@ __device__ ShadingResult get_direct_color(float3 *tbn, float4 base_color, float3
 			{
 				sr.color += get_diffuse_for_all(base_color, position, normal, inout_throughput, mesh_emitter_index, rand_index);
 				sr.wi = cosine_sample_hemisphere(tbn, rand_index);
-				inout_throughput *= base_color;
+				inout_throughput *= base_color / M_PIf;
 				inout_prev_hit_specular = false;
 				inout_is_transmitting = false;
 			}

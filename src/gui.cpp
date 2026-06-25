@@ -136,6 +136,22 @@ void GUI::Iterate()
 
 	ImGui::ColorPicker4("Background Color", reinterpret_cast<float*>(&mBackgroundColor));
 
+	const char* render_modes[] = { "Spectral", "RGB" };
+	if (ImGui::BeginCombo("Mode", render_modes[mSelectedRenderMode]))
+	{
+		for (int r = 0; r < IM_ARRAYSIZE(render_modes); ++r)
+		{
+			bool is_selected = mSelectedRenderMode == r;
+			if (ImGui::Selectable(render_modes[r], is_selected))
+				mSelectedRenderMode = r;
+
+			if (is_selected)
+				ImGui::SetItemDefaultFocus();
+		}
+
+		ImGui::EndCombo();
+	}
+
 	if (ImGui::Button("Render"))
 	{
 		SDL_CHECK(SDL_PushEvent(&events.StartRender));
@@ -173,6 +189,11 @@ size_t GUI::GetRenderHeight() const
 size_t GUI::GetSelectedCameraIndex() const
 {
 	return static_cast<size_t>(mSelectedCameraIndex);
+}
+
+size_t GUI::GetGetSelectedRenderMode() const
+{
+	return mSelectedRenderMode;
 }
 
 glm::vec4 GUI::GetBackgroundColor() const

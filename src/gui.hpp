@@ -20,6 +20,7 @@ public:
 	size_t GetRenderWidth(float aspect_ratio) const;
 	size_t GetRenderHeight() const;
 	size_t GetSelectedCameraIndex() const;
+	size_t GetGetSelectedRenderMode() const;
 	glm::vec4 GetBackgroundColor() const;
 
 	void SetCameraNames(const std::vector<std::string>& names);
@@ -27,6 +28,7 @@ public:
 
 private:
 	std::vector<std::string> mCameraNames = {};
+	int mSelectedRenderMode = 0;
 	int mSelectedCameraIndex = 0;
 	bool mShouldStartRaytracing = false;
 	int mMaxSamples = 16;

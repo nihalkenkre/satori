@@ -1,3 +1,5 @@
+#include <optix.h>
+
 #define MESH_MASK 1
 
 struct Ray
@@ -93,7 +95,7 @@ struct OptixPrimitive
 	uint4 mMaterialIndexMeshEmitterIndexNumRandomPointsNumTriangles = uint4(0, UINT32_MAX, 0, 0);
 };
 
-struct Params
+struct RGBParams
 {
 	float4* mDAccumPixels;
 	float4* mDFinalPixels;
@@ -108,4 +110,17 @@ struct Params
 	float4 mCurrentSampleCameraIndexMaxBouncesMeshEmitterCount;
 	uint4 mDLightsCount;
 	float4 mBackgroundColor;
+};
+
+struct SpectralParams
+{
+	float4* mDAccumPixels;
+	float4* mDFinalPixels;
+	uint4* mDRandomStates;
+	float3* mXYZColorFunctions;
+	float* mIllumA;
+	float* mIllumD65;
+	float4 mCurrentSampleCameraIndexMaxBounces;
+	float4 mBackgroundColor;
+	uint4 mNumXYZColorFunctionsNumIllumANumIllumD65;
 };

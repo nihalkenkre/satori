@@ -35,13 +35,13 @@ glm::mat4 Utils_GetTransformForGLTFNode(const cgltf_node* node)
 	return xform;
 }
 
-uint32_t TausStep(uint32_t& z, int S1, int S2, int S3, uint32_t M)
+uint32_t taus_step(uint32_t& z, int S1, int S2, int S3, uint32_t M)
 {
 	uint32_t b = (((z << S1) ^ z) >> S2);
 	return z = (((z & M) << S3) ^ b);
 }
 
-uint32_t LCGStep(uint32_t& z, uint32_t A, uint32_t C)
+uint32_t lcg_step(uint32_t& z, uint32_t A, uint32_t C)
 {
 	return z = (A * z + C);
 }
@@ -49,10 +49,10 @@ uint32_t LCGStep(uint32_t& z, uint32_t A, uint32_t C)
 float HybridTaus(uint32_t rand_index, glm::uvec4* random_states)
 {
 	glm::uvec4 z = random_states[rand_index];
-	float rand = 2.3283064365387e-10f * (TausStep(z.x, 13, 19, 12, 4294967294) ^
-		TausStep(z.y, 2, 25, 4, 4294967288) ^
-		TausStep(z.z, 3, 11, 17, 4294967280) ^
-		LCGStep(z.w, 1664525, 1013904223));
+	float rand = 2.3283064365387e-10f * (taus_step(z.x, 13, 19, 12, 4294967294) ^
+		taus_step(z.y, 2, 25, 4, 4294967288) ^
+		taus_step(z.z, 3, 11, 17, 4294967280) ^
+		lcg_step(z.w, 1664525, 1013904223));
 
 	random_states[rand_index] = z;
 	return rand;
@@ -61,10 +61,10 @@ float HybridTaus(uint32_t rand_index, glm::uvec4* random_states)
 uint32_t HybridTausUINT(uint32_t rand_index, glm::uvec4* random_states)
 {
 	glm::uvec4 z = random_states[rand_index];
-	uint32_t rand = (TausStep(z.x, 13, 19, 12, 4294967294) ^
-		TausStep(z.y, 2, 25, 4, 4294967288) ^
-		TausStep(z.z, 3, 11, 17, 4294967280) ^
-		LCGStep(z.w, 1664525, 1013904223));
+	uint32_t rand = (taus_step(z.x, 13, 19, 12, 4294967294) ^
+		taus_step(z.y, 2, 25, 4, 4294967288) ^
+		taus_step(z.z, 3, 11, 17, 4294967280) ^
+		lcg_step(z.w, 1664525, 1013904223));
 
 	random_states[rand_index] = z;
 	return rand;
